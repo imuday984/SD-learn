@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  index.html — THE SKELETON OF THE PAGE
+
+  Notice how little is here: no data, no logic. The page starts empty and
+  JavaScript (public/app.js) fills it in. That is how most real web apps
+  work: the server sends this shell once, and every piece of DATA after
+  that arrives as JSON over fetch().
+
+  The two columns mirror the whole system:
+    LEFT  = the application itself (your notes)
+    RIGHT = the live trace panel (the observability view we added for learning)
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flow Lab — watch a request travel</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Flow Lab</h1>
+    <p class="tagline">
+      Everything you do on the left is a real HTTP request. It travels to a
+      Fastify server, runs SQL inside SQLite, and the answer comes back to
+      this page. The right panel shows that journey <em>live</em> — open your
+      browser DevTools → Network tab to compare with the browser's own view.
+    </p>
+  </header>
+
+  <main class="layout">
+    <!-- ================= LEFT: the actual application ================= -->
+    <section class="card">
+      <h2>Notes</h2>
+
+      <form id="note-form" autocomplete="off">
+        <input id="note-input" type="text" placeholder="Write a note…" maxlength="200" required />
+        <button type="submit">Add</button>
+      </form>
+
+      <label class="toggle">
+        <input type="checkbox" id="slow-toggle" />
+        Simulate a slow database (adds 900&nbsp;ms)
+      </label>
+
+      <p id="message" class="message" role="status"></p>
+
+      <ul id="note-list"><!-- app.js renders the notes in here --></ul>
+    </section>
+
+    <!-- ================= RIGHT: the live trace panel ================= -->
+    <section class="card trace-card">
+      <div class="trace-head">
+        <h2>
+          Live request trace
+          <span id="stream-dot" class="dot" title="Server-Sent Events connection"></span>
+        </h2>
+        <button id="clear-trace" class="ghost" type="button">Clear</button>
+      </div>
+
+      <p class="hint">
+        Do something on the left → its journey appears here, one step at a time.
+      </p>
+
+      <!-- app.js prepends one <article class="trace"> per request here -->
+      <div id="trace-log"></div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    Read the code in this order:
+    <code>src/server.js</code> → <code>src/routes/notes.js</code> →
+    <code>src/notes-repository.js</code> → <code>src/db.js</code> →
+    <code>src/public/app.js</code>.
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

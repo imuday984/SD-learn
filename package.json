@@ -1,0 +1,19 @@
+{
+  "name": "flow-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A beginner-friendly full-stack app that shows you exactly how a request travels: browser -> Fastify -> SQLite -> back to the screen.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@fastify/static": "^8.0.0",
+    "fastify": "^5.2.0",
+    "fastify-plugin": "^6.0.1"
+  }
+}
